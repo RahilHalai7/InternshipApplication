@@ -1,0 +1,8 @@
+node_modules/
+*.py
+*.bak
+* - Copy*
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
