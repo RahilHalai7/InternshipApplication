@@ -1,0 +1,7 @@
+﻿from pathlib import Path
+p=Path('index.html');s=p.read_text(encoding='utf-8-sig')
+s=s.replace('.strap{position:absolute;top:0;left:50%;transform:translateX(-50%);height:100vh;width:44px;flex:none;', '.strap{position:absolute;top:auto;bottom:100%;left:50%;transform:translateX(-50%);height:100vh;width:44px;flex:none;z-index:0;')
+s=s.replace('.face{grid-area:1/1;backface-visibility:hidden;border-radius:28px;background:transparent;color:var(--cardfg);', '.face{grid-area:1/1;backface-visibility:hidden;border-radius:28px;color:var(--cardfg);')
+s=s.replace('.top-block,.bottom-block,.back{background:var(--card)}', '.top-block,.bottom-block,.back{background:var(--card)}')
+s=s.replace('<div class="project"><h3>Banking Transaction Analytics ETL Pipeline</h3><p>Incremental loading, normalized PostgreSQL schema and Streamlit KPI dashboard.</p><div class="tags"><span>Python</span><span>Pandas</span><span>PostgreSQL</span><span>Streamlit</span></div></div></section><footer class="backfoot"><a href="mailto:halairahil7@gmail.com">halairahil7@gmail.com</a><a href="resume.pdf" download>Resume â†“</a></footer>', '<div class="project"><h3>Banking Transaction Analytics ETL Pipeline</h3><p>Incremental loading, normalized PostgreSQL schema and Streamlit KPI dashboard.</p><div class="tags"><span>Python</span><span>Pandas</span><span>PostgreSQL</span><span>Streamlit</span></div></div><footer class="backfoot"><a href="mailto:halairahil7@gmail.com">halairahil7@gmail.com</a><a href="resume.pdf" download>Resume â†“</a></footer></section>')
+p.write_text(s,encoding='utf-8')

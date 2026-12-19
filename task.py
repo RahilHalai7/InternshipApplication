@@ -1,0 +1,17 @@
+﻿from pathlib import Path
+p=Path('index.html');s=p.read_text(encoding='utf-8-sig')
+# Light-only visual variables and page wash via existing root variables/body rule
+s=s.replace('--glow:#e8622c1e;--cool:#899ca51b}', '--glow:#e8622c44;--cool:#8798bd38;--pagewash:linear-gradient(180deg,#f4f1ec 0%,#f4efe8 100%)}')
+s=s.replace('--glow:#e8622c20;--cool:#6c829222}', '--glow:#e8622c20;--cool:#6c829222;--pagewash:#171716}')
+s=s.replace('background:var(--bg);color:var(--fg);overflow-x:hidden}', 'background:var(--pagewash);color:var(--fg);overflow-x:hidden}')
+s=s.replace('.glow.a{width:440px;height:440px;background:var(--glow);right:6%;top:16%}', '.glow.a{width:440px;height:440px;background:var(--glow);right:6%;top:16%}')
+s=s.replace('.glow.b{width:260px;height:260px;background:var(--cool);left:2%;bottom:0;animation-duration:23s}', '.glow.b{width:260px;height:260px;background:var(--cool);left:2%;bottom:0;animation-duration:23s}')
+# Solid front shape and remove corner masks
+s=s.replace('.top-block,.bottom-block,.back{background:var(--card)}.top-block{background-image:linear-gradient(145deg,#ffffff13,transparent 42%),linear-gradient(var(--card),var(--card))}.back{transform:rotateY(180deg);padding:27px 30px;background:var(--card);border-radius:28px;color:var(--cardfg)}.top-block{padding:26px 30px 22px;mask-image:radial-gradient(circle 12px at left bottom,transparent 11px,#000 12px),radial-gradient(circle 12px at right bottom,transparent 11px,#000 12px);mask-composite:intersect}.bottom-block{padding:23px 30px 25px;mask-image:radial-gradient(circle 12px at left top,transparent 11px,#000 12px),radial-gradient(circle 12px at right top,transparent 11px,#000 12px);mask-composite:intersect}', '.front{background:var(--card);background-image:linear-gradient(145deg,#ffffff13,transparent 42%),linear-gradient(var(--card),var(--card));border-radius:28px}.back{transform:rotateY(180deg);padding:27px 30px;background:var(--card);border-radius:28px;color:var(--cardfg)}.top-block{padding:26px 30px 22px}.bottom-block{padding:23px 30px 25px}')
+# Footer swap, top back control retained; add aria label, same class as front control
+s=s.replace('<button class="backbtn" id="backBtn">Back to profile</button>', '<button class="backbtn" id="backBtn">Back to profile</button>')
+s=s.replace('<footer class="backfoot"><a href="mailto:halairahil7@gmail.com">halairahil7@gmail.com</a><a href="resume.pdf" download>Resume ↓</a></footer>', '<footer class="backfoot"><a href="mailto:halairahil7@gmail.com">halairahil7@gmail.com</a><button class="flipbtn" id="backFooterBtn" aria-label="Back to profile">← Back to profile</button></footer>')
+s=s.replace('.backfoot{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:12px;font-size:12px}', '.backfoot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:12px;font-size:12px}.backfoot .flipbtn{font-size:13px;padding:3px}')
+s=s.replace("projects=document.getElementById('projects'),backBtn=document.getElementById('backBtn')", "projects=document.getElementById('projects'),backBtn=document.getElementById('backBtn'),backFooterBtn=document.getElementById('backFooterBtn')")
+s=s.replace("projects.onclick=()=>flip(true);backBtn.onclick=()=>flip(false);", "projects.onclick=()=>flip(true);backBtn.onclick=()=>flip(false);backFooterBtn.onclick=()=>flip(false);")
+p.write_text(s,encoding='utf-8')
